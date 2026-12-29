@@ -23,6 +23,9 @@ import baritone.api.command.argument.IArgConsumer;
 import baritone.api.command.exception.CommandException;
 import baritone.api.command.exception.CommandInvalidStateException;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
@@ -38,10 +41,17 @@ public class VersionCommand extends Command {
         args.requireMax(0);
         String version = getClass().getPackage().getImplementationVersion();
         if (version == null) {
-            throw new CommandInvalidStateException("Null version (this is normal in a dev environment)");
-        } else {
-            logDirect(String.format("You are running Baritone v%s", version));
+            // Fabric's Knot class loader defines packages without manifest attributes.
+            try (InputStream in = getClass().getResourceAsStream("/baritone/version.txt")) {
+                if (in == null) {
+                    throw new CommandInvalidStateException("Null version (this is normal in a dev environment)");
+                }
+                version = new String(in.readAllBytes(), StandardCharsets.UTF_8).trim();
+            } catch (IOException e) {
+                throw new CommandInvalidStateException("Could not read Baritone version: " + e.getMessage());
+            }
         }
+        logDirect(String.format("You are running Baritone v%s", version));
     }
 
     @Override

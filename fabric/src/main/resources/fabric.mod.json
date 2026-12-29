@@ -4,7 +4,7 @@
   "version": "${version}",
 
   "name": "Baritone",
-  "description": "Google Maps for Blockgame",
+  "description": "Google Maps for Blockgame. Fabric port for Minecraft ${minecraft} (astra 6.3).",
   "authors": [
     "leijurv", "Brady"
   ],
@@ -15,7 +15,6 @@
   },
 
   "license": "LGPL-3.0",
-  "icon": "assets/baritone/icon.png",
 
   "environment": "*",
   "entrypoints": {
@@ -24,8 +23,9 @@
       "mixins.baritone.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": "~26.3"
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}"
   },
   "custom": {
     "modmenu": {

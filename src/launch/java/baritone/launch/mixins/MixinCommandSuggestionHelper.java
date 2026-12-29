@@ -19,12 +19,13 @@ package baritone.launch.mixins;
 
 import baritone.api.BaritoneAPI;
 import baritone.api.event.events.TabCompleteEvent;
-import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.context.StringRange;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.suggestion.Suggestions;
 import net.minecraft.client.gui.components.CommandSuggestions;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.commands.SuggestionBox;
+import net.minecraft.util.FormattedCharSequence;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -46,14 +47,20 @@ public class MixinCommandSuggestionHelper {
 
     @Shadow
     @Final
-    EditBox input;
+    private EditBox input;
 
     @Shadow
     @Final
-    private List<String> commandUsage;
+    private List<FormattedCharSequence> commandUsage;
 
     @Shadow
-    private ParseResults currentParse;
+    private SuggestionBox.Result currentParse;
+
+    @Shadow
+    private boolean currentParseIsCommand;
+
+    @Shadow
+    private boolean currentParseIsMessage;
 
     @Shadow
     private CompletableFuture<Suggestions> pendingSuggestions;
@@ -62,7 +69,7 @@ public class MixinCommandSuggestionHelper {
     private CommandSuggestions.SuggestionsList suggestions;
 
     @Shadow
-    boolean keepSuggestions;
+    private boolean keepSuggestions;
 
     @Inject(
             method = "updateCommandInfo",
@@ -84,7 +91,10 @@ public class MixinCommandSuggestionHelper {
         if (event.completions != null) {
             ci.cancel();
 
-            this.currentParse = null; // stop coloring
+            // Discard the previous vanilla parse when completing a local command.
+            this.currentParse = null;
+            this.currentParseIsCommand = false;
+            this.currentParseIsMessage = false;
 
             if (this.keepSuggestions) { // Supress suggestions update when cycling suggestions.
                 return;

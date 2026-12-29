@@ -1,3 +1,26 @@
+# Baritone for Minecraft 26.4.1 · Fabric · astra 6.3
+
+**[Download Standalone](https://github.com/Nevarielle/baritone-1.21.11/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar)** · [All builds and SHA-256 checksums](https://github.com/Nevarielle/baritone-1.21.11/releases/tag/v26.4.1-fabric) · [Minecraft 1.21.11 release](https://github.com/Nevarielle/baritone-1.21.11/releases/tag/v0.1.0)
+
+This is an unofficial Fabric port of [Baritone](https://github.com/cabaletta/baritone), the Minecraft pathfinding bot by [Leijurv](https://github.com/leijurv) and the Baritone contributors. This build is based on [the upstream 26.3 branch at `20d2eff1`](https://github.com/cabaletta/baritone/commit/20d2eff1d41d8f8d116f70484bbbd50d1452bded).
+
+## Install
+
+1. Use **Minecraft Java Edition 26.4.1**, **Java 25** and **Fabric Loader 0.20.1 or newer**. Fabric API is optional.
+2. Put one Baritone JAR in your instance's `mods/` folder. Choose **Standalone** for normal play or **API** if another mod uses the Baritone API. The **Unoptimized** build is for debugging.
+3. Start the game and type `#version` in chat. This release reports `1.20.0+mc26.4.1.astra.6.3`.
+
+Try `#goto 100 200` to walk to X = 100, Z = 200, or `#mine 1 oak_log` to collect one oak log. Use `#pause`, `#resume` and `#stop` to control the current task.
+
+## Build and documentation
+
+Use a JDK 25 distribution with JMOD files, such as Zulu 25. Run `./gradlew build` on Linux or macOS, or `.\gradlew.bat build` on Windows. The three Fabric JARs appear in `dist/`.
+
+[Commands](USAGE.md) · [Features](FEATURES.md) · [Build instructions](SETUP.md) · [License](LICENSE)
+
+<details>
+<summary>Original Baritone README and upstream downloads through Minecraft 26.3</summary>
+
 # Baritone
 
 <p align="center">
@@ -155,3 +178,5 @@ We thank them for granting Baritone an OSS license so that we can make our softw
 ## Why is it called Baritone?
 
 It's named for FitMC's deep sultry voice.
+
+</details>

@@ -1,5 +1,16 @@
 # Installation
 
+## Minecraft 26.4.1 · Fabric · astra 6.3
+
+This branch is an unofficial Fabric port of Baritone 1.20.0. Use Java 25 and Fabric Loader 0.20.1 or newer.
+Put just one JAR from `dist/` in the client's `mods/` folder. Choose `baritone-standalone-fabric-*.jar` for normal use
+or `baritone-api-fabric-*.jar` for mods that integrate with Baritone. Fabric API is optional.
+
+To build this branch, set `JAVA_HOME` to a JDK 25 distribution that includes `jmods/java.base.jmod` (e.g. Zulu 25).
+Run `gradlew.bat build` on Windows or `./gradlew build` on Linux and macOS. ProGuard uses the JMOD files when packaging the release JARs.
+
+## Upstream versions
+
 The easiest way to install Baritone is to install it as Forge/Neoforge/Fabric mod, but if you know how you can also use it with a custom `version.json`
 (Examples: [1.14.4](https://www.dropbox.com/s/rkml3hjokd3qv0m/1.14.4-Baritone.zip?dl=1), [1.15.2](https://www.dropbox.com/s/8rx6f0kts9hvd4f/1.15.2-Baritone.zip?dl=1), [1.16.5](https://www.dropbox.com/s/i6f292o2i7o9acp/1.16.5-Baritone.zip?dl=1)).
 

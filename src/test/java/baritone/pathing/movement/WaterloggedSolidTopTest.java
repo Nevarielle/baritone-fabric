@@ -20,6 +20,7 @@ package baritone.pathing.movement;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -40,6 +41,28 @@ public class WaterloggedSolidTopTest {
 
     private static BlockState slab(SlabType type, boolean waterlogged) {
         return Blocks.QUARTZ_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, type).setValue(BlockStateProperties.WATERLOGGED, waterlogged);
+    }
+
+    @Test
+    public void frostWalkerOnlyFreezesOpenWaterSources() {
+        BlockState water = Blocks.WATER.defaultBlockState();
+        assertTrue(MovementHelper.canFreezeWithFrostWalker(water));
+        assertFalse(MovementHelper.canFreezeWithFrostWalker(slab(SlabType.BOTTOM, true)));
+        assertFalse(MovementHelper.canFreezeWithFrostWalker(water.setValue(LiquidBlock.LEVEL, 1)));
+        assertFalse(MovementHelper.canFreezeWithFrostWalker(water.setValue(LiquidBlock.LEVEL, 8)));
+        assertFalse(MovementHelper.canFreezeWithFrostWalker(Blocks.LAVA.defaultBlockState()));
+    }
+
+    @Test
+    public void sourceFlowAndFallingFluidKeepTheirType() {
+        for (int level : new int[]{0, 1, 8}) {
+            BlockState water = Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, level);
+            BlockState lava = Blocks.LAVA.defaultBlockState().setValue(LiquidBlock.LEVEL, level);
+            assertTrue(MovementHelper.isWater(water));
+            assertFalse(MovementHelper.isLava(water));
+            assertTrue(MovementHelper.isLava(lava));
+            assertFalse(MovementHelper.isWater(lava));
+        }
     }
 
     @Test
