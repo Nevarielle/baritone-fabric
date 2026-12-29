@@ -1,6 +1,6 @@
 # Installation
 
-## Minecraft 26.4.1 · Fabric · astra 6.3
+## Minecraft 26.4 · Fabric · astra 6.3
 
 This branch is an unofficial Fabric port of Baritone 1.20.0. Use Java 25 and Fabric Loader 0.20.1 or newer.
 Put just one JAR from `dist/` in the client's `mods/` folder. Choose `baritone-standalone-fabric-*.jar` for normal use
