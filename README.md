@@ -1,24 +1,27 @@
-<h1 align="center">Baritone · Minecraft 26.4.1 · Fabric</h1>
+<h1 align="center">Baritone · Minecraft 26.4.1 / 26.4 · Fabric</h1>
 
 <p align="center">
   <strong>astra 6.3</strong> &nbsp;·&nbsp; Java 25 &nbsp;·&nbsp; Fabric Loader 0.20.1+
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar"><img src=".github/download.svg" width="352" alt="Скачать Baritone / Download Baritone (.jar)"></a>
+  <a href="https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar"><img src=".github/download-26.4.1.svg" width="352" alt="Скачать / Download Baritone 26.4.1 Fabric (.jar)"></a>
+  <a href="https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4-fabric/baritone-standalone-fabric-26.4-astra-6.3.jar"><img src=".github/download-26.4.svg" width="352" alt="Скачать / Download Baritone 26.4 Fabric (.jar)"></a>
 </p>
 
 ## Установка
 
-1. Скачай [мод (.jar)](https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar) и положи файл в папку `mods` своей сборки Minecraft. Если там уже есть Baritone, замени старый файл.
-2. Запусти Minecraft 26.4.1 через **Fabric**. Fabric API необязателен.
-3. Зайди в мир, открой чат и введи команду из таблицы вместе с `#`.
+1. Скачай один файл `.jar` для своей версии Minecraft — [26.4.1](https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar) или [26.4](https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4-fabric/baritone-standalone-fabric-26.4-astra-6.3.jar).
+2. Положи его в папку `mods` своей сборки. Если там уже есть Baritone, замени старый файл.
+3. Запусти Minecraft через **Fabric**. Fabric API необязателен.
+4. Зайди в мир, открой чат и введи команду из таблицы вместе с `#`.
 
 ## Installation
 
-1. Download [the mod (.jar)](https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar) and put it in your Minecraft profile’s `mods` folder. Replace any older Baritone JAR.
-2. Launch Minecraft 26.4.1 with **Fabric**. Fabric API is optional.
-3. Join a world, open chat and type a command from the table, including the `#`.
+1. Download one `.jar` for your Minecraft version — [26.4.1](https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar) or [26.4](https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4-fabric/baritone-standalone-fabric-26.4-astra-6.3.jar).
+2. Put it in your Minecraft profile’s `mods` folder. Replace any older Baritone JAR.
+3. Launch Minecraft with **Fabric**. Fabric API is optional.
+4. Join a world, open chat and type a command from the table, including the `#`.
 
 ## Команды / Commands
 
