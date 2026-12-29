@@ -10,15 +10,11 @@
 
 ## Установка
 
-Baritone сам идёт к заданным координатам и добывает блоки по команде в чате.
-
 1. Скачай [мод (.jar)](https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar) и положи файл в папку `mods` своей сборки Minecraft. Если там уже есть Baritone, замени старый файл.
 2. Запусти Minecraft 26.4.1 через **Fabric**. Fabric API необязателен.
 3. Зайди в мир, открой чат и введи команду из таблицы вместе с `#`.
 
 ## Installation
-
-Baritone can walk to coordinates and mine blocks for you. Control it from the in-game chat.
 
 1. Download [the mod (.jar)](https://github.com/Nevarielle/baritone-fabric/releases/download/v26.4.1-fabric/baritone-standalone-fabric-26.4.1-astra-6.3.jar) and put it in your Minecraft profile’s `mods` folder. Replace any older Baritone JAR.
 2. Launch Minecraft 26.4.1 with **Fabric**. Fabric API is optional.
